@@ -31,6 +31,16 @@ pub fn amx_load(amx: *mut AMX, natives: &[AMX_NATIVE_INFO]) {
     plugin.on_amx_load(amx);
 }
 
+pub fn register_events(amx: *mut AMX, events: &[AMX_NATIVE_INFO]) {
+    let rt = Runtime::get();
+    let plugin = Runtime::plugin();
+
+    let amx = rt.insert_amx(amx).unwrap();
+    let _ = amx.register(events); // Register event callbacks as natives
+
+    plugin.on_amx_load(amx);
+}
+
 pub fn amx_unload(amx: *mut AMX) {
     let rt = Runtime::get();
     let plugin = Runtime::plugin();
